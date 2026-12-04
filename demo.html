@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetic Highlight 3D — Local Showcase & Test Playground</title>
+  <style>
+    :root {
+      --bg: #0b0908;
+      --surface: #14110f;
+      --surface-light: #faf6ee;
+      --gold: #c9a96e;
+      --ink-light: #f3ece2;
+      --muted-light: #a6998a;
+      --border: rgba(201, 169, 110, 0.22);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 84px 20px 96px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(201, 169, 110, 0.12), transparent 42%),
+        radial-gradient(circle at 82% 75%, rgba(201, 169, 110, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--ink-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Floating Demo Bar */
+    .demo-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: min(940px, calc(100vw - 28px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(16, 13, 11, 0.88);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .demo-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(201, 169, 110, 0.16);
+      border: 1px solid rgba(201, 169, 110, 0.42);
+      color: var(--gold);
+    }
+
+    .demo-hint {
+      font-size: 12px;
+      color: var(--muted-light);
+    }
+
+    .demo-hint kbd {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f3ece2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+
+    .launch-btn {
+      appearance: none;
+      border: 1px solid rgba(201, 169, 110, 0.6);
+      background: linear-gradient(135deg, #c9a96e 0%, #dfc28a 100%);
+      color: #0b0908;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+
+    .launch-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      width: min(940px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 28px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--muted-light);
+    }
+
+    .ambient-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .ambient-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.85); opacity: 0.55; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* 1. Editorial News Article */
+    .editorial-article {
+      background: var(--surface-light);
+      color: #181614;
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(24, 22, 20, 0.1);
+    }
+
+    .editorial-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9b6b1f;
+      margin: 0 0 10px;
+    }
+
+    .editorial-article h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3.2vw, 32px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: #11100e;
+    }
+
+    .editorial-subtitle {
+      margin: 0 0 18px;
+      font-size: 17px;
+      line-height: 1.45;
+      color: #554e45;
+    }
+
+    .editorial-byline {
+      font-size: 13px;
+      color: #746b60;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(24, 22, 20, 0.12);
+    }
+
+    .editorial-article p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.65;
+      margin: 0 0 16px;
+      color: #211e1b;
+    }
+
+    .editorial-article p:last-child {
+      margin-bottom: 0;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    /* 2. X / Twitter Card */
+    .tweet-card {
+      background: #0f1419;
+      color: #e7e9ea;
+      border: 1px solid #2f3336;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .tweet-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .tweet-avatar {
+      background: linear-gradient(135deg, #c9a96e, #7c5c29);
+      color: #0b0908;
+    }
+
+    .tweet-author {
+      font-weight: 700;
+      font-size: 15px;
+      color: #e7e9ea;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .verified-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #1d9bf0;
+      color: #fff;
+      font-size: 10px;
+    }
+
+    .tweet-handle {
+      font-size: 13px;
+      color: #71767b;
+    }
+
+    .tweet-body {
+      font-size: 16.5px;
+      line-height: 1.52;
+      margin: 0 0 16px;
+      color: #e7e9ea;
+    }
+
+    .tweet-stats {
+      font-size: 13px;
+      color: #71767b;
+      padding-top: 12px;
+      border-top: 1px solid #2f3336;
+      display: flex;
+      gap: 16px;
+    }
+
+    /* 3. Google Review Card */
+    .review-card {
+      background: #ffffff;
+      color: #202124;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-avatar {
+      background: #1a73e8;
+      color: #ffffff;
+    }
+
+    .review-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: #202124;
+    }
+
+    .review-meta {
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .review-stars {
+      color: #fbbc04;
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: #3c4043;
+      margin: 0;
+    }
+
+    /* 4. Instagram / LinkedIn Creator Card */
+    .social-card {
+      background: linear-gradient(160deg, #16141a 0%, #100e13 100%);
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 26px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .social-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .social-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-avatar {
+      background: linear-gradient(135deg, #22d3ee, #a3e635);
+      color: #090d16;
+    }
+
+    .social-platform {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      color: #22d3ee;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .social-quote {
+      font-size: 17px;
+      line-height: 1.58;
+      margin: 0 0 14px;
+      color: #f4f4f5;
+    }
+
+    .social-footer {
+      font-size: 12.5px;
+      color: #a1a1aa;
+    }
+
+    @media (max-width: 640px) {
+      .demo-hint {
+        display: none;
+      }
+      .editorial-article {
+        padding: 24px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-bar">
+    <div class="demo-brand">
+      <span>Kinetic Highlight 3D</span>
+      <span class="demo-badge">Local Demo</span>
+    </div>
+    <div class="demo-hint">
+      Select any phrase (or click none to pick) and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>
+    </div>
+    <button id="launch-demo-btn" class="launch-btn" type="button">
+      ▶ Launch (Alt+Shift+H)
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="hero-note">
+      <span>
+        Tip: Try highlighting a multi-line sentence in any card below to test 3D tilt zoom, selective DOF blur, sequential marker sweep, and procedural SFX.
+      </span>
+      <span class="ambient-pill">
+        <span class="ambient-dot"></span>
+        Host CSS &amp; smooth-scroll isolation active
+      </span>
+    </div>
+
+    <!-- 1. Editorial News Article -->
+    <article class="editorial-article kh-card-source">
+      <div class="editorial-kicker">Media &amp; Attention Economics</div>
+      <h1>Why 90-Second Documentary Cuts Took Over Every Vertical Feed</h1>
+      <p class="editorial-subtitle">
+        How tilted typography, paper-fiber sound design, and selective depth of field turn ordinary web citations into high-retention visual hooks.
+      </p>
+      <div class="editorial-byline">By Editorial Lab • Dec 2026 • 4 min read</div>
+      <p>
+        For years, video editors spent hours inside After Effects keyframing 3D null objects, masking background paragraphs, and manually painting yellow highlighter mattes onto screenshots of news articles.
+      </p>
+      <p>
+        Audiences stop scrolling in the first 1.2 seconds when a flat citation suddenly tilts into 3D space, blurs surrounding context, and sweeps a crisp highlighter across the exact proof point.
+      </p>
+      <p>
+        By rendering directly inside an isolated Shadow DOM stage over the live webpage, creators keep authentic typography while switching instantly between Original, Editorial paper, Obsidian Gold, and Neon framing.
+      </p>
+    </article>
+
+    <div class="grid-two">
+      <!-- 2. X / Twitter Card -->
+      <article class="tweet-card kh-card-source">
+        <div class="tweet-header">
+          <div class="avatar-circle tweet-avatar">JB</div>
+          <div>
+            <div class="tweet-author">
+              Joel Bastone <span class="verified-dot">✓</span>
+            </div>
+            <div class="tweet-handle">@joelbastonelopez · 2h</div>
+          </div>
+        </div>
+        <p class="tweet-body" data-testid="tweetText">
+          Retention on short-form B2B clips jumps dramatically when you show the actual source receipt on screen. Highlight the single sentence that changes the viewer's mind, keep the background out of focus, and let the marker sound do the heavy lifting.
+        </p>
+        <div class="tweet-stats">
+          <span>1,482 Reposts</span>
+          <span>9,310 Likes</span>
+          <span>412K Views</span>
+        </div>
+      </article>
+
+      <!-- 3. Google Review Card -->
+      <article class="review-card kh-card-source">
+        <div class="review-header">
+          <div class="avatar-circle review-avatar">MR</div>
+          <div>
+            <div class="review-name">Mateo Rodríguez</div>
+            <div class="review-meta">Local Guide · 47 reviews · 3 days ago</div>
+          </div>
+        </div>
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">
+          We switched our agency's ad creative workflow to live browser captures last month. Cutting the Motion Graphics turnaround from two hours to twenty seconds let our team test five times more hooks per week without sacrificing polish.
+        </p>
+      </article>
+    </div>
+
+    <!-- 4. Instagram / LinkedIn Creator Card -->
+    <article class="social-card kh-card-source">
+      <div class="social-header">
+        <div class="social-user">
+          <div class="avatar-circle social-avatar">SC</div>
+          <div>
+            <div class="tweet-author">Sofia Castellanos</div>
+            <div class="tweet-handle">Creative Director • Content Systems</div>
+          </div>
+        </div>
+        <span class="social-platform">Creator Insight</span>
+      </div>
+      <p class="social-quote">
+        Great visual storytelling isn't about throwing flashy transitions at the viewer—it's about directing their eye to one undeniable truth on the page while everything else quietly falls out of focus.
+      </p>
+      <div class="social-footer">
+        2,840 saves • 194 comments • Featured in Weekly Growth Breakdown
+      </div>
+    </article>
+  </main>
+
+  <script>
+    window.__KINETIC_AUTO_TRIGGER__ = false;
+  </script>
+  <script src="./kinetic.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('launch-demo-btn');
+      function safeTrigger() {
+        if (document.querySelector('kinetic-highlight-3d')) return;
+        if (window.__KINETIC_HIGHLIGHT_3D__) {
+          window.__KINETIC_HIGHLIGHT_3D__.trigger();
+        }
+      }
+
+      if (btn) {
+        btn.addEventListener('click', safeTrigger);
+      }
+
+      window.addEventListener('keydown', function (e) {
+        if (e.altKey && e.shiftKey && e.code === 'KeyH') {
+          if (document.querySelector('kinetic-highlight-3d')) return;
+          e.preventDefault();
+          safeTrigger();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

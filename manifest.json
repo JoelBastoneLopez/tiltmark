@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Kinetic Highlight 3D",
+  "version": "1.0.0",
+  "description": "Cinematic 3D camera zoom, depth-of-field blur, kinetic marker highlight, and procedural audio over any webpage.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Kinetic Highlight 3D (Alt+Shift+H)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "trigger-kinetic": {
+      "suggested_key": {
+        "default": "Alt+Shift+H",
+        "mac": "Alt+Shift+H"
+      },
+      "description": "Launch Kinetic Highlight 3D on the active tab"
+    }
+  }
+}
