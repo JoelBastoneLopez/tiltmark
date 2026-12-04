@@ -1,18 +1,20 @@
 <div align="center">
 
-# Kinetic Highlight 3D
+<img src="icons/icon128.png" alt="Kinetic Highlight 3D Icon" width="92" />
+
+# ✦ KINETIC HIGHLIGHT 3D ✦
 
 **Turn any live webpage quote, article, tweet, or review into a Vox / documentary-grade 3D camera zoom & kinetic highlighter clip — directly in Chrome.**
 
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-c9a96e?style=for-the-badge&labelColor=0b0908)
-![100% Local](https://img.shields.io/badge/100%25%20Local-Zero%20Servers-c9a96e?style=for-the-badge&labelColor=0b0908)
-![Shadow DOM](https://img.shields.io/badge/Isolation-Shadow%20DOM-c9a96e?style=for-the-badge&labelColor=0b0908)
-![Web Audio API](https://img.shields.io/badge/SFX-Procedural%20Web%20Audio-c9a96e?style=for-the-badge&labelColor=0b0908)
-![License MIT](https://img.shields.io/badge/License-MIT-c9a96e?style=for-the-badge&labelColor=0b0908)
+![Designed For](https://img.shields.io/badge/DESIGNED%20FOR-JOELBASTONELOPEZ.COM-c9a96e?style=for-the-badge&labelColor=0b0908)
+![Manifest V3](https://img.shields.io/badge/MANIFEST-V3-0ea5e9?style=for-the-badge&labelColor=0b0908)
+![Web Audio API](https://img.shields.io/badge/AUDIO-WEB%20AUDIO%20API-10b981?style=for-the-badge&labelColor=0b0908)
+![Shadow DOM](https://img.shields.io/badge/ISOLATION-SHADOW%20DOM-a855f7?style=for-the-badge&labelColor=0b0908)
+![License MIT](https://img.shields.io/badge/LICENSE-MIT-f97316?style=for-the-badge&labelColor=0b0908)
 
 <br />
 
-<img src="./assets/preview-hero.png" alt="Kinetic Highlight 3D — 16:9 Cinema Stage Preview" width="820" />
+<img src="assets/preview-hero.png" alt="Kinetic Highlight 3D — 16:9 Cinema Stage Preview" width="820" />
 
 </div>
 
@@ -54,7 +56,7 @@ flowchart LR
 ## Vertical Framing & `⌖ Start` Section Picker
 
 <div align="center">
-  <img src="./assets/preview-vertical.png" alt="Kinetic Highlight 3D — 9:16 Vertical Framing Preview" width="380" />
+  <img src="assets/preview-vertical.png" alt="Kinetic Highlight 3D — 9:16 Vertical Framing Preview" width="380" />
 </div>
 
 - **Smart `9:16` Auto-Framing:** Vertical mode automatically aligns the opening shot to your selected text's column instead of empty monitor center.
